@@ -116,5 +116,28 @@
   </build>
 
 
+  <profiles>
+    <profile>
+      <id>local</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>  <!-- Default profile -->
+      </activation>
+      <properties>
+        <env>local</env> <!-- This property is used for loading the right properties file -->
+      </properties>
+    </profile>
+    <profile>
+      <id>staging</id>
+      <properties>
+        <env>staging</env>
+      </properties>
+    </profile>
+    <profile>
+      <id>production</id>
+      <properties>
+        <env>production</env>
+      </properties>
+    </profile>
+  </profiles>
 
 </project>
