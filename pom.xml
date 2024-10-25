@@ -12,6 +12,8 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <maven.compiler.source>1.8</maven.compiler.source>
     <slf4j.version>1.7.25</slf4j.version>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
   </properties>
 
 
@@ -39,6 +41,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
         <configuration>
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
@@ -58,29 +61,55 @@
         </configuration>
       </plugin>
 
-      <!--The shade plugin allows you to create an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
+      <!-- Generates an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
       <!--You can execute the application using vanilla Java: java -jar ./target/java-8-archetype-project-x.x-SNAPSHOT.jar      -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
-        <version>3.2.4</version>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.7.1</version>
         <executions>
           <execution>
             <phase>package</phase>
             <goals>
-              <goal>shade</goal>
+              <goal>single</goal>
             </goals>
-            <configuration>
-              <transformers>
-                <!-- Ensure that the JAR is executable and specifies the main class -->
-                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                  <mainClass>com.zulutrade.App</mainClass> <!-- Update with your main class -->
-                </transformer>
-              </transformers>
-            </configuration>
           </execution>
         </executions>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>com.zulutrade.App</mainClass> <!-- Update with your main class -->
+            </manifest>
+          </archive>
+          <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+          </descriptorRefs>
+        </configuration>
       </plugin>
+
+      <!--The shade plugin allows you to create an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
+      <!--You can execute the application using vanilla Java: java -jar ./target/java-8-archetype-project-x.x-SNAPSHOT.jar      -->
+<!--      <plugin>-->
+<!--        <groupId>org.apache.maven.plugins</groupId>-->
+<!--        <artifactId>maven-shade-plugin</artifactId>-->
+<!--        <version>3.2.4</version>-->
+<!--        <executions>-->
+<!--          <execution>-->
+<!--            <phase>package</phase>-->
+<!--            <goals>-->
+<!--              <goal>shade</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <transformers>-->
+<!--                &lt;!&ndash; Ensure that the JAR is executable and specifies the main class &ndash;&gt;-->
+<!--                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">-->
+<!--                  <mainClass>com.zulutrade.App</mainClass> &lt;!&ndash; Update with your main class &ndash;&gt;-->
+<!--                </transformer>-->
+<!--              </transformers>-->
+<!--            </configuration>-->
+<!--          </execution>-->
+<!--        </executions>-->
+<!--      </plugin>-->
 
       <!-- Remove this plugin to stop generating the sources jar file -->
       <plugin>
@@ -112,8 +141,69 @@
         </executions>
       </plugin>
 
+      <!-- Maven Site Plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-site-plugin</artifactId>
+        <version>3.12.1</version> <!-- Ensure you're using the latest version -->
+        <configuration>
+<!--          <reportPlugins>-->
+          <!-- Do NOT add the report plugins here, add them in the reporting section -->
+<!--          </reportPlugins>-->
+        </configuration>
+      </plugin>
+
     </plugins>
   </build>
+
+  <reporting>
+    <!-- The reporting section contains the plugins used my the plugin maven-sites to generate the site of the project -->
+    <plugins>
+
+      <!-- Generates the index.html file among many other information about the project  -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>3.6.2</version>
+      </plugin>
+
+      <!-- Javadoc -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.6.3</version>
+      </plugin>
+
+      <!-- Surefire (test reports) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-report-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+
+      <!-- Checkstyle (code quality) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.4.0</version>
+      </plugin>
+
+      <!-- PMD (code analysis) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-pmd-plugin</artifactId>
+        <version>3.23.0</version>
+      </plugin>
+      <!-- Produces cross references to the source code that are used by maven-pmd-plugin to generate its reports     -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jxr-plugin</artifactId>
+        <version>3.4.0</version>
+      </plugin>
+
+    </plugins>
+  </reporting>
+
 
 
   <profiles>
