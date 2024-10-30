@@ -11,7 +11,7 @@ public class ConfigLoader {
 
     static {
         try (InputStream commonInput = ConfigLoader.class.getClassLoader()
-                .getResourceAsStream("application.properties")) {
+                .getResourceAsStream(getGeneralPropertiesFileName())) {
             if (commonInput == null) {
                 throw new IllegalStateException("Could not find common properties file");
             }
@@ -21,7 +21,7 @@ public class ConfigLoader {
         }
 
         try (InputStream input = ConfigLoader.class.getClassLoader()
-                .getResourceAsStream("application-" + ENV + ".properties")) {
+                .getResourceAsStream(getEnvironmentPropertiesFileName())) {
             if (input == null) {
                 throw new IllegalStateException("Could not find application properties for environment: " + ENV);
             }
@@ -29,6 +29,14 @@ public class ConfigLoader {
         } catch (IOException e) {
             throw new RuntimeException("Error loading properties", e);
         }
+    }
+
+    private static String getGeneralPropertiesFileName() {
+        return "application.properties";
+    }
+
+    private static String getEnvironmentPropertiesFileName(){
+        return "application-" + ConfigLoader.ENV.trim().toLowerCase() + ".properties";
     }
 
     public static String get(String key) {
