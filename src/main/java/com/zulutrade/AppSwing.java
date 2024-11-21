@@ -1,12 +1,25 @@
 package com.zulutrade;
 
+import com.zulutrade.utils.ConfigLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class AppSwing {
+
+    private static final Logger logger = LoggerFactory.getLogger(AppSwing.class);
+
     public static void main(String[] args) {
+
+        logger.debug("Application started...");
+        String author = ConfigLoader.get("author");
+        String host = ConfigLoader.get("host");
+
+
         // Create the main JFrame
         JFrame frame = new JFrame("Hello Swing App");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -30,11 +43,12 @@ public class AppSwing {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String name = nameField.getText().trim();
-                if (name.isEmpty()) {
-                    JOptionPane.showMessageDialog(frame, "Hello World!!!", "Greeting", JOptionPane.INFORMATION_MESSAGE);
-                } else {
-                    JOptionPane.showMessageDialog(frame, "Hello " + name + "!", "Greeting", JOptionPane.INFORMATION_MESSAGE);
+                if(name.isEmpty()){
+                    name = "World";
                 }
+                String msg = String.format("Hello %s!!!, Greetings from %s. This app was written by %s", name, host, author);
+                logger.info(msg);
+                JOptionPane.showMessageDialog(frame, msg, "Greeting", JOptionPane.INFORMATION_MESSAGE);
             }
         });
 
@@ -43,5 +57,11 @@ public class AppSwing {
 
         // Place the frame on the center of the screen
         frame.setLocationRelativeTo(null);
+
+        // Add shutdown hook
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            logger.debug("Application finished...");
+        }));
+
     }
 }
