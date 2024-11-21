@@ -54,7 +54,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.2.0</version>
         <configuration>
-          <mainClass>com.zulutrade.App</mainClass> <!-- Update with your main class -->
+          <mainClass>${mainClass}</mainClass> <!-- Update with your main class in the profiles-->
           <!--          <arguments>-->
           <!--            <argument>argument1</argument>-->
           <!--          </arguments>-->
@@ -78,7 +78,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>com.zulutrade.App</mainClass> <!-- Update with your main class -->
+              <mainClass>${mainClass}</mainClass> <!-- Update with your main class in the profiles-->
             </manifest>
           </archive>
           <descriptorRefs>
@@ -104,7 +104,7 @@
 <!--              <transformers>-->
 <!--                &lt;!&ndash; Ensure that the JAR is executable and specifies the main class &ndash;&gt;-->
 <!--                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">-->
-<!--                  <mainClass>com.zulutrade.App</mainClass> &lt;!&ndash; Update with your main class &ndash;&gt;-->
+<!--                  <mainClass>${mainClass}</mainClass> &lt;!&ndash; Update with your main class in the profiles &ndash;&gt;-->
 <!--                </transformer>-->
 <!--              </transformers>-->
 <!--            </configuration>-->
@@ -215,18 +215,21 @@
       </activation>
       <properties>
         <env>local</env> <!-- This property is used for loading the right properties file -->
+        <mainClass>com.zulutrade.App</mainClass>
       </properties>
     </profile>
     <profile>
       <id>staging</id>
       <properties>
         <env>staging</env>
+        <mainClass>com.zulutrade.App</mainClass>
       </properties>
     </profile>
     <profile>
       <id>production</id>
       <properties>
         <env>production</env>
+        <mainClass>com.zulutrade.App</mainClass>
       </properties>
     </profile>
   </profiles>
