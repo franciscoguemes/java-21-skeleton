@@ -1,0 +1,82 @@
+TODO
+==================================================
+- [ ] Documentation
+  - [ ] `Readme.md` file
+    - [ ] Description of the project
+    - [ ] Why to use this project --> Explain the features (mvn config, logging, properties)
+    - [ ] Explain how to checkout from git
+    - [ ] First steps (what to remove/replace)
+    - [ ] How to update the new project to gitlab
+    - [ ] How to configure the new project with IntelliJ
+      - [ ] How to import the project
+      - [ ] Run/debug
+    - [ ] How to see the documentation generated with Maven sites
+  - [ ] Maven sites 
+    - [ ] How to execute the app:
+      - [ ] With Maven:
+        - [ ] Document how to use profiles
+          - [x] Find how to use the right profile for execution instead of specifying JVM options
+            - Using `exec:java` you are running the application in the same JVM instance as Maven is running. This means that the
+              JVM has been initialized already, therefore you can pass JVM arguments but if they are relative to the initialization
+              of the JVM (memory management, etc) they will not have any effect since the JVM was already initialized by maven.
+              In my case I am passing some JVM arguments that are application specific (`System.getProperty`) so it works fine.
+              This is the way I pass the arguments: https://www.mojohaus.org/exec-maven-plugin/examples/example-java-project-properties.html
+              This is the way I can execute the application: 
+              `mvn clean install -Pstaging; mvn exec:java -Pstaging`
+              When using `exec:java` the runnable class works fine because it is hardcoded in the `*.jar` manifest during
+               build time (so it really does not matter with which profile you build the application unless you execute it using plain java `java -jar`). 
+              The problem is the `env` variable, that is a `System.getProperty` that has to be passed to the JVM during runtime. This was causing
+              the issue with the maven plugin.
+            - On the other hand side, it would be also possible executing the application with `exec:exec`. In this case, the plugin will
+              launch the Java application as an independent executable and the OS will initialize a new JVM and it would not be any issue
+              passing any argument to the JVM (including arguments related to the initialization of the JVM). But using `exec:exec`:
+              `mvn clean install -Pstaging; mvn exec:exec -Pstaging` 
+              requires a plugin configuration that is incompatible with the configuration of `exec:java`, so you can not use both options at 
+              the same time. You can find both options in the `pom.xml` so you can choose which one do you prefer.
+              You can find an explanation of this caveat with the maven-exec-plugin [here](https://stackoverflow.com/questions/15013651/using-maven-execexec-with-arguments )
+            - 
+        - [ ] Document how to handle/configure multiple executable classes in the project
+          - [x] Find how to pass the right executable class --> Using `-DmainClass=com.zulutrade.App`
+            - `mvn clean install; mvn exec:java -Devn=local`
+            - `mvn clean install; mvn exec:java -Denv=staging -DmainClass=com.zulutrade.AppSwing`
+            - `mvn clean install; mvn exec:java -Denv=production`
+      - [ ] With Java (vanilla):
+        - [ ] Document how to handle/configure multiple executable classes in the project
+        - [x] Find how to handle/configure multiple executable classes in the project
+          - `java -jar`: You can specify the environment but not the `mainClass`, because the `mainClass` is hardcoded in the manifest file at build time.
+            - `java -Denv=local -jar ./target/java-8-archetype-project-1.0-SNAPSHOT.jar` (No need to specify the environment)
+            - `java -Denv=staging -jar ./target/java-8-archetype-project-1.0-SNAPSHOT.jar`
+            - `java -Denv=production -jar ./target/java-8-archetype-project-1.0-SNAPSHOT.jar`
+          - `java -cp` : This is the most flexible option, you can specify both (`env` and `mainClass`) because you are using the `*.jar` as dependency in the classpath, not as runnable artifact.
+            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.zulutrade.App` (Even though `App` is the default executable, you need to specify one executable) 
+            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.zulutrade.AppSwing` (Specify the main method at runtime)
+            - `java -Denv=staging -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.zulutrade.AppSwing` (Specify the main method and environment at runtime)
+    - [ ] How to configure the new project with IntelliJ (to run/debug)
+      - [ ] As Application configuration
+      - [ ] As Maven configuration
+
+- [ ] Command line / bash script
+    - [ ] Execute project using `*.jar` file
+    - [ ] Execute project using multiple profiles
+
+- [ ] Maven setup
+  - [x] Generate executable `*.jar` file --> https://stackoverflow.com/questions/73838150/maven-shade-plugin-has-detected-that-some-class-files-are-present-in-two-or-more
+    - [x] Contains all the dependencies
+    - [x] Contains manifest
+  - [x] Multiple profiles --> multiple properties files
+  - [x] Execute project using Maven `mvn exec:java` setting a profile
+  - [x] Include source code / javadoc in the `*.jar` file
+  - [x] Maven sites plugin (documentation about the project) --> Explain the features of the project, what is included in the version
+  - [ ] Maven check-style plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+  - [ ] Maven code-formatting plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+  - [ ] Troubleshooting Maven setup
+    - `mvn validate -Pstaging`
+    - `mvn help:active-profiles -Pstaging` 
+    - `mvn help:effective-pom -Pstaging > effective-pom.xml`
+    - `mvn clean install -Pstaging -X > output.xml`
+
+- [ ] Java
+ - [x] Logging configured (out of the box)
+ - [x] Multiple execution points
+ - [x] HelloWorld swing 
+ - [ ] Example of a test
