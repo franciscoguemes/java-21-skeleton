@@ -38,6 +38,26 @@
   <build>
     <plugins>
 
+    <!--  The plugin below is used to debug the active profile-->
+<!--      <plugin>-->
+<!--        <groupId>org.apache.maven.plugins</groupId>-->
+<!--        <artifactId>maven-antrun-plugin</artifactId>-->
+<!--        <version>3.0.0</version>-->
+<!--        <executions>-->
+<!--          <execution>-->
+<!--            <phase>validate</phase>-->
+<!--            <configuration>-->
+<!--              <target>-->
+<!--                <echo message="Active profile: ${env}" />-->
+<!--              </target>-->
+<!--            </configuration>-->
+<!--            <goals>-->
+<!--              <goal>run</goal>-->
+<!--            </goals>-->
+<!--          </execution>-->
+<!--        </executions>-->
+<!--      </plugin>-->
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -48,17 +68,34 @@
         </configuration>
       </plugin>
 
-      <!-- Allows you to execute the application using: mvn exec:java      -->
+      <!-- Allows you to execute the application using: `mvn exec:java` or `mvn exec:exec`. In this case it is configured for `mvn exec:java`    -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.2.0</version>
-        <configuration>
+        <configuration> <!-- `exec:java` configration -->
           <mainClass>${mainClass}</mainClass> <!-- Update with your main class in the profiles-->
           <!--          <arguments>-->
           <!--            <argument>argument1</argument>-->
           <!--          </arguments>-->
+          <systemProperties> <!-- `exec:java` uses the same JVM as Maven, therefore not all systemProperties will work fine. This system properties work because are application specific. But properties about JVM memory management would not work since the JVM is already started -->
+            <systemProperty>
+              <key>env</key>
+              <value>${env}</value>
+            </systemProperty>
+          </systemProperties>
         </configuration>
+        <!-- If you prefer to use `exec:exec` (Different JVM) for executing the application, then uncomment the configuration below and comment/delete the configuration above -->
+<!--        <configuration>-->
+<!--          <arguments>-->
+<!--            <argument>-Denv=${env}</argument>-->
+<!--            <argument>-Djava.library.path=target/lib</argument>-->
+<!--            <argument>-classpath</argument>-->
+<!--            <classpath />-->
+<!--            <argument>${mainClass}</argument>-->
+<!--          </arguments>-->
+<!--          <executable>java</executable>-->
+<!--        </configuration>-->
       </plugin>
 
       <!-- Generates an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
@@ -215,7 +252,7 @@
       </activation>
       <properties>
         <env>local</env> <!-- This property is used for loading the right properties file -->
-        <mainClass>com.zulutrade.App</mainClass>
+        <mainClass>com.zulutrade.AppSwing</mainClass>
       </properties>
     </profile>
     <profile>
