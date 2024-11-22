@@ -79,4 +79,4 @@ TODO
  - [x] Logging configured (out of the box)
  - [x] Multiple execution points
  - [x] HelloWorld swing 
- - [ ] Example of a test
+ - [x] Example of a test
