@@ -1,4 +1,9 @@
-# Core Stub
+#TODO:
+ - [ ] Prepare the instructions manual here...  
+
+
+
+# Java 8 Archetype Project
 
 
 

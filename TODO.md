@@ -72,7 +72,7 @@ TODO
         `mvn test` --> coverage reports in `target/site/jacoco/index.html` 
   - [x] Maven sites plugin (documentation about the project) --> Explain the features of the project, what is included in the version
     - [x] Include Jacoco reports in the site
-  - [ ] Maven check-style plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+  - [x] Maven check-style plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
   - [ ] Maven code-formatting plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
   
   - [ ] Troubleshooting Maven setup
