@@ -73,7 +73,19 @@ TODO
   - [x] Maven sites plugin (documentation about the project) --> Explain the features of the project, what is included in the version
     - [x] Include Jacoco reports in the site
   - [x] Maven check-style plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
-  - [ ] Maven code-formatting plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+  - [x] Maven code-formatting plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+      The [googleformatter-maven-plugin exposed this article in Medium](https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a)
+      which is [googleformatter-maven-plugin](https://github.com/talios/googleformatter-maven-plugin) formats the code exactly as the 
+      [IDEA Google Java formatting plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format). Both generate the exact same formatting.
+      The main difference between the two are the following:
+      - googleformatter-maven-plugin is executed at compile time (`mvn compile`) and it automatically formats the code every time you build the 
+        project. You can not disable it (unless you modify the `pom.xml` file and comment/delete the plugin)
+      - IDEA google-java-format requires some configuration right after installation and before restart the IDE (see the [official documentation](google-java-format))
+        once it is installed it is disabled by default, you can see how to activate it in the [official documentation](https://github.com/google/google-java-format/blob/master/README.md#intellij-android-studio-and-other-jetbrains-ides)
+        Finally and most important, it is used under request by the user, so if the user do not reformat the code using the plugin (`Ctrl`+`Alt`+`L`) 
+        the plugin will do nothing. Alternatively you can choose to [reformat the entire module/directory all at once](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html#reformat_module_directory)
+        As a side note, I would like to highlight that the IDEA google-java-format plugin can be [used as a standalone tool from the command line](https://github.com/google/google-java-format?tab=readme-ov-file#from-the-command-line)
+        to format code, it can be used even as a library (in case you generate some software that generates Java code as output)
   
   - [ ] Troubleshooting Maven setup
     - `mvn validate -Pstaging`
