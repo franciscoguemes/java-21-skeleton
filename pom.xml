@@ -12,9 +12,10 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <maven.compiler.source>1.8</maven.compiler.source>
     <slf4j.version>1.7.25</slf4j.version>
-      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <jacoco.plugin.version>0.8.2</jacoco.plugin.version>
+    <javadoc.plugin.version>3.6.3</javadoc.plugin.version>
   </properties>
 
 
@@ -193,7 +194,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
-        <version>2.10.4</version>
+        <version>${javadoc.plugin.version}</version>
         <executions>
           <execution>
             <goals>
@@ -233,7 +234,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
-        <version>3.6.3</version>
+        <version>${javadoc.plugin.version}</version>
       </plugin>
 
       <!-- Surefire (test reports) -->
