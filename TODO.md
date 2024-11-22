@@ -11,7 +11,8 @@ TODO
       - [ ] How to import the project
       - [ ] Run/debug
     - [ ] How to see the documentation generated with Maven sites
-  - [ ] Maven sites 
+      - `mvn site` --> `./target/site`
+  - [ ] Documentation in Maven sites 
     - [ ] How to execute the app:
       - [ ] With Maven:
         - [ ] Document how to use profiles
@@ -66,9 +67,14 @@ TODO
   - [x] Multiple profiles --> multiple properties files
   - [x] Execute project using Maven `mvn exec:java` setting a profile
   - [x] Include source code / javadoc in the `*.jar` file
+  - [x] Configure JUnit 5
+  - [x] Generate Coverage reports with Jacoco
+        `mvn test` --> coverage reports in `target/site/jacoco/index.html` 
   - [x] Maven sites plugin (documentation about the project) --> Explain the features of the project, what is included in the version
+    - [ ] Include Jacoco reports in the site
   - [ ] Maven check-style plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
   - [ ] Maven code-formatting plugin ? https://aru-sha4.medium.com/java-check-style-and-formatting-using-maven-a1a1b4e6e10a
+  
   - [ ] Troubleshooting Maven setup
     - `mvn validate -Pstaging`
     - `mvn help:active-profiles -Pstaging` 
