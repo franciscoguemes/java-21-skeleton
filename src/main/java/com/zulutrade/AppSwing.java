@@ -11,11 +11,11 @@ import java.awt.event.ActionListener;
 
 public class AppSwing {
 
-  private static final Logger logger = LoggerFactory.getLogger(AppSwing.class);
+  private static final Logger log = LoggerFactory.getLogger(AppSwing.class);
 
   public static void main(String[] args) {
 
-    logger.debug("Application started...");
+    log.debug("Application started...");
     String author = ConfigLoader.get("author");
     String host = ConfigLoader.get("host");
 
@@ -50,7 +50,7 @@ public class AppSwing {
                 String.format(
                     "Hello %s!!!, Greetings from %s. This app was written by %s",
                     name, host, author);
-            logger.info(msg);
+            log.info(msg);
             JOptionPane.showMessageDialog(frame, msg, "Greeting", JOptionPane.INFORMATION_MESSAGE);
           }
         });
@@ -66,7 +66,7 @@ public class AppSwing {
         .addShutdownHook(
             new Thread(
                 () -> {
-                  logger.debug("Application finished...");
+                  log.debug("Application finished...");
                 }));
   }
 }

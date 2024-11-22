@@ -60,7 +60,7 @@ TODO
     - [ ] Execute project using `*.jar` file
     - [ ] Execute project using multiple profiles
 
-- [ ] Maven setup
+- [x] Maven setup
   - [x] Generate executable `*.jar` file --> https://stackoverflow.com/questions/73838150/maven-shade-plugin-has-detected-that-some-class-files-are-present-in-two-or-more
     - [x] Contains all the dependencies
     - [x] Contains manifest
@@ -86,14 +86,18 @@ TODO
         the plugin will do nothing. Alternatively you can choose to [reformat the entire module/directory all at once](https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html#reformat_module_directory)
         As a side note, I would like to highlight that the IDEA google-java-format plugin can be [used as a standalone tool from the command line](https://github.com/google/google-java-format?tab=readme-ov-file#from-the-command-line)
         to format code, it can be used even as a library (in case you generate some software that generates Java code as output)
-  
-  - [ ] Troubleshooting Maven setup
+  - [x] Add Lombok
+      Added Lombok latest version (at this moment) `1.18.36`. 
+      - If you want to use Lombok in the project, the project is ready to go with it.
+        The only changes that you need to do is to remove the explicit `Logger` instantiations and add the `@Slf4j` annotation over the class. The rest will continue working the same.
+      - If you do **not** want to use Lombok at all in the project just go to the `pom.xml` file and remove the dependency. The project will continue working exactly the same.
+  - [x] Troubleshooting Maven setup
     - `mvn validate -Pstaging`
     - `mvn help:active-profiles -Pstaging` 
     - `mvn help:effective-pom -Pstaging > effective-pom.xml`
     - `mvn clean install -Pstaging -X > output.xml`
 
-- [ ] Java
+- [x] Java
  - [x] Logging configured (out of the box)
  - [x] Multiple execution points
  - [x] HelloWorld swing 
