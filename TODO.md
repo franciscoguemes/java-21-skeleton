@@ -102,3 +102,22 @@ TODO
  - [x] Multiple execution points
  - [x] HelloWorld swing 
  - [x] Example of a test
+
+---
+
+- [ ] Docker
+ - [ ] Create a docker file to run it in docker (at least the CLI)
+   - [ ] With Java8 image (Alpine docker image)
+   - [ ] With custom minimal JVM
+ - [ ] Create an image
+ - [ ] Publish the image
+
+- [ ] Deployment
+  - [ ] K8s / Minikube
+  - [ ] Heroku
+
+- [ ] Distribution ???
+ - [ ] AppImage
+ - [ ] FlatPack
+ - [ ] Snap
+ - [ ] apt package
