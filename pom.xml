@@ -1,8 +1,8 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.zulutrade</groupId>
-  <artifactId>java-8-archetype-project</artifactId>
+  <groupId>com.franciscoguemes</groupId>
+  <artifactId>java-8-skeleton</artifactId>
   <packaging>jar</packaging>
   <version>1.0-SNAPSHOT</version>
   <name>Java 8 Archetype Project</name>
@@ -324,21 +324,21 @@
       </activation>
       <properties>
         <env>local</env> <!-- This property is used for loading the right properties file -->
-        <mainClass>com.zulutrade.AppSwing</mainClass>
+        <mainClass>com.franciscoguemes.AppSwing</mainClass>
       </properties>
     </profile>
     <profile>
       <id>staging</id>
       <properties>
         <env>staging</env>
-        <mainClass>com.zulutrade.App</mainClass>
+        <mainClass>com.franciscoguemes.App</mainClass>
       </properties>
     </profile>
     <profile>
       <id>production</id>
       <properties>
         <env>production</env>
-        <mainClass>com.zulutrade.App</mainClass>
+        <mainClass>com.franciscoguemes.App</mainClass>
       </properties>
     </profile>
   </profiles>

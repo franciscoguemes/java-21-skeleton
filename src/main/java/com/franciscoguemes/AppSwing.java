@@ -1,6 +1,6 @@
-package com.zulutrade;
+package com.franciscoguemes;
 
-import com.zulutrade.utils.ConfigLoader;
+import com.franciscoguemes.utils.ConfigLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

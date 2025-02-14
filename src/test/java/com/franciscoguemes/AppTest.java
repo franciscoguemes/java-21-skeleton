@@ -1,4 +1,4 @@
-package com.zulutrade;
+package com.franciscoguemes;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package com.zulutrade.utils;
+package com.franciscoguemes.utils;
 
 import java.io.IOException;
 import java.io.InputStream;
