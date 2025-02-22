@@ -229,25 +229,25 @@
       </plugin>
 
       <!-- Remove this plugin to stop generating the javadoc jar file -->
-<!--      <plugin>-->
-<!--        <groupId>org.apache.maven.plugins</groupId>-->
-<!--        <artifactId>maven-javadoc-plugin</artifactId>-->
-<!--        <version>${javadoc.plugin.version}</version>-->
-<!--        <executions>-->
-<!--          <execution>-->
-<!--            <goals>-->
-<!--              <goal>jar</goal>-->
-<!--            </goals>-->
-<!--            <configuration>-->
-<!--              <release>21</release>-->
-<!--&lt;!&ndash;                <additionalOptions>&ndash;&gt;-->
-<!--&lt;!&ndash;                    &#45;&#45;enable-preview&ndash;&gt;-->
-<!--&lt;!&ndash;                    &#45;&#45;add-modules ch.qos.logback.classic,ch.qos.logback.core&ndash;&gt;-->
-<!--&lt;!&ndash;                </additionalOptions>&ndash;&gt;-->
-<!--            </configuration>-->
-<!--          </execution>-->
-<!--        </executions>-->
-<!--      </plugin>-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <source>21</source>
+          <failOnError>true</failOnError>
+          <additionalOptions>
+            <additionalOption>--enable-preview</additionalOption>
+          </additionalOptions>
+        </configuration>
+      </plugin>
 
       <!-- Maven Site Plugin -->
       <plugin>

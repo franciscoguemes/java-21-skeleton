@@ -61,13 +61,16 @@ TODO
     - [ ] Execute project using multiple profiles
 
 - [x] Maven setup
+  - [ ] Maven javadoc plugin
+    - [x] Generate javadoc --> `mvn javadoc:javadoc`. To see the generated javadoc, you can open the `target/site/apidocs/index.html` file in your browser.
+    - [ ] Generate javadoc jar file
+    - [ ] Include javadoc in the `*.jar` file
   - [x] Generate executable `*.jar` file --> https://stackoverflow.com/questions/73838150/maven-shade-plugin-has-detected-that-some-class-files-are-present-in-two-or-more
     - [x] Contains all the dependencies
     - [x] Contains manifest
   - [x] Multiple profiles --> multiple properties files
   - [x] Execute project using Maven `mvn exec:java` setting a profile
-  - [x] Include source code / javadoc in the `*.jar` file
-  - [x] Configure JUnit 5
+  - [x] Include source code / javadoc in the `*.jar` file  - [x] Configure JUnit 5
   - [x] Generate Coverage reports with Jacoco
         `mvn test` --> coverage reports in `target/site/jacoco/index.html` 
   - [x] Maven sites plugin (documentation about the project) --> Explain the features of the project, what is included in the version
