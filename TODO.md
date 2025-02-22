@@ -37,9 +37,9 @@ TODO
               You can find an explanation of this caveat with the maven-exec-plugin [here](https://stackoverflow.com/questions/15013651/using-maven-execexec-with-arguments )
             - 
         - [ ] Document how to handle/configure multiple executable classes in the project
-          - [x] Find how to pass the right executable class --> Using `-DmainClass=com.franciscoguemes.App`
+          - [x] Find how to pass the right executable class --> Using `-DmainClass=com.franciscoguemes.skeleton.App`
             - `mvn clean install; mvn exec:java -Devn=local`
-            - `mvn clean install; mvn exec:java -Denv=staging -DmainClass=com.franciscoguemes.AppSwing`
+            - `mvn clean install; mvn exec:java -Denv=staging -DmainClass=com.franciscoguemes.skeleton.AppSwing`
             - `mvn clean install; mvn exec:java -Denv=production`
       - [ ] With Java (vanilla):
         - [ ] Document how to handle/configure multiple executable classes in the project
@@ -49,9 +49,9 @@ TODO
             - `java -Denv=staging -jar ./target/java-8-archetype-project-1.0-SNAPSHOT.jar`
             - `java -Denv=production -jar ./target/java-8-archetype-project-1.0-SNAPSHOT.jar`
           - `java -cp` : This is the most flexible option, you can specify both (`env` and `mainClass`) because you are using the `*.jar` as dependency in the classpath, not as runnable artifact.
-            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.App` (Even though `App` is the default executable, you need to specify one executable) 
-            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.AppSwing` (Specify the main method at runtime)
-            - `java -Denv=staging -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.AppSwing` (Specify the main method and environment at runtime)
+            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.skeleton.App` (Even though `App` is the default executable, you need to specify one executable) 
+            - `java -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.skeleton.AppSwing` (Specify the main method at runtime)
+            - `java -Denv=staging -cp ./target/java-8-archetype-project-1.0-SNAPSHOT.jar com.franciscoguemes.skeleton.AppSwing` (Specify the main method and environment at runtime)
     - [ ] How to configure the new project with IntelliJ (to run/debug)
       - [ ] As Application configuration
       - [ ] As Maven configuration
@@ -102,6 +102,17 @@ TODO
  - [x] Multiple execution points
  - [x] HelloWorld swing 
  - [x] Example of a test
+
+- [ ] Java 21 Features Implementation
+  - [ ] Implement Pattern Matching for switch examples
+  - [ ] Add Record Pattern examples
+  - [ ] Demonstrate String Templates (Preview)
+  - [ ] Showcase Virtual Threads usage
+  - [ ] Add Structured Concurrency examples
+  - [ ] Use Sequenced Collections
+  - [ ] Demonstrate Foreign Function & Memory API (Preview)
+  - [ ] Add examples of Unnamed Patterns and Variables
+  - [ ] Show Unnamed Classes and Instance Main Methods (Preview)
 
 ---
 

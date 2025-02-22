@@ -1,4 +1,4 @@
-package com.franciscoguemes;
+package com.franciscoguemes.skeleton;
 
 import org.junit.jupiter.api.Test;
 

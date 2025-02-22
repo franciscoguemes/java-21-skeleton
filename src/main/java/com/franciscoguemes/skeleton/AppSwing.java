@@ -1,20 +1,24 @@
-package com.franciscoguemes;
+package com.franciscoguemes.skeleton;
 
-import com.franciscoguemes.utils.ConfigLoader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.franciscoguemes.skeleton.utils.ConfigLoader;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class AppSwing {
 
   private static final Logger log = LoggerFactory.getLogger(AppSwing.class);
 
   public static void main(String[] args) {
+    // Launch UI in a regular thread
+    SwingUtilities.invokeLater(() -> createAndShowGUI());
+  }
 
+  private static void createAndShowGUI() {
     log.debug("Application started...");
     String author = ConfigLoader.get("author");
     String host = ConfigLoader.get("host");
@@ -38,22 +42,18 @@ public class AppSwing {
     frame.add(greetButton);
 
     // Add an ActionListener to the button
-    greetButton.addActionListener(
-        new ActionListener() {
-          @Override
-          public void actionPerformed(ActionEvent e) {
-            String name = nameField.getText().trim();
-            if (name.isEmpty()) {
-              name = "World";
-            }
-            String msg =
-                String.format(
-                    "Hello %s!!!, Greetings from %s. This app was written by %s",
-                    name, host, author);
-            log.info(msg);
-            JOptionPane.showMessageDialog(frame, msg, "Greeting", JOptionPane.INFORMATION_MESSAGE);
-          }
-        });
+    greetButton.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        String name = nameField.getText().trim();
+        if (name.isEmpty()) {
+          name = "World";
+        }
+        String msg = String.format("Hello %s!!!, Greetings from %s. This app was written by %s", name, host, author);
+        log.info(msg);
+        JOptionPane.showMessageDialog(frame, msg, "Greeting", JOptionPane.INFORMATION_MESSAGE);
+      }
+    });
 
     // Make the frame visible
     frame.setVisible(true);
@@ -62,11 +62,8 @@ public class AppSwing {
     frame.setLocationRelativeTo(null);
 
     // Add shutdown hook
-    Runtime.getRuntime()
-        .addShutdownHook(
-            new Thread(
-                () -> {
-                  log.debug("Application finished...");
-                }));
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+      log.debug("Application finished...");
+    }));
   }
 }

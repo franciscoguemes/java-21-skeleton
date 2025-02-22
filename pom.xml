@@ -2,20 +2,22 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.franciscoguemes</groupId>
-  <artifactId>java-8-skeleton</artifactId>
+  <artifactId>java-21-skeleton</artifactId>
   <packaging>jar</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>Java 8 Archetype Project</name>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>Java 21 Skeleton</name>
+  <description>Java 21 Skeleton project for simple Java based applications</description>
   <url>http://maven.apache.org</url>
 
   <properties>
-    <maven.compiler.target>1.8</maven.compiler.target>
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <slf4j.version>1.7.25</slf4j.version>
+    <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <logback.version>1.5.16</logback.version>
+<!--    <slf4j.version>2.0.16</slf4j.version>-->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <jacoco.plugin.version>0.8.2</jacoco.plugin.version>
-    <javadoc.plugin.version>3.6.3</javadoc.plugin.version>
+    <jacoco.plugin.version>0.8.11</jacoco.plugin.version>
+    <javadoc.plugin.version>3.11.2</javadoc.plugin.version>
   </properties>
 
 
@@ -24,7 +26,7 @@
     <dependency>
       <groupId>ch.qos.logback</groupId>
       <artifactId>logback-classic</artifactId>
-      <version>1.2.3</version>
+      <version>${logback.version}</version>
     </dependency>
 
     <dependency>
@@ -40,8 +42,19 @@
       <version>1.18.36</version>
       <scope>provided</scope>
     </dependency>
-
-
+    <!-- Other dependencies -->
+    
+    <dependency>
+        <groupId>jakarta.mail</groupId>
+        <artifactId>jakarta.mail-api</artifactId>
+        <version>2.0.0</version> <!-- Check for the latest version -->
+    </dependency>
+    <dependency>
+        <groupId>jakarta.servlet</groupId>
+        <artifactId>jakarta.servlet-api</artifactId>
+        <version>6.0.0</version> <!-- Check for the latest version -->
+        <scope>provided</scope>
+    </dependency>
 
   </dependencies>
 
@@ -49,31 +62,32 @@
   <build>
     <plugins>
 
+      <!-- TODO: Find a plugin to format the code according to the Google Java rules -->
       <!-- This plugin formats the code according to the Google Java rules   -->
-      <plugin>
-        <groupId>com.theoryinpractise</groupId>
-        <artifactId>googleformatter-maven-plugin</artifactId>
-        <version>1.7.4</version>
-        <executions>
-          <execution>
-            <id>reformat-sources</id>
-            <configuration>
-              <includeStale>false</includeStale>
-              <style>GOOGLE</style>
-              <formatMain>true</formatMain>
-              <formatTest>true</formatTest>
-              <filterModified>false</filterModified>
-              <skip>false</skip>
-              <fixImports>false</fixImports>
-              <maxLineLength>100</maxLineLength>
-            </configuration>
-            <goals>
-              <goal>format</goal>
-            </goals>
-            <phase>process-sources</phase>
-          </execution>
-        </executions>
-      </plugin>
+<!--      <plugin>-->
+<!--        <groupId>com.theoryinpractise</groupId>-->
+<!--        <artifactId>googleformatter-maven-plugin</artifactId>-->
+<!--        <version>1.7.3</version>-->
+<!--        <executions>-->
+<!--          <execution>-->
+<!--            <id>reformat-sources</id>-->
+<!--            <configuration>-->
+<!--              <includeStale>false</includeStale>-->
+<!--              <style>GOOGLE</style>-->
+<!--              <formatMain>true</formatMain>-->
+<!--              <formatTest>true</formatTest>-->
+<!--              <filterModified>false</filterModified>-->
+<!--              <skip>false</skip>-->
+<!--              <fixImports>false</fixImports>-->
+<!--              <maxLineLength>100</maxLineLength>-->
+<!--            </configuration>-->
+<!--            <goals>-->
+<!--              <goal>format</goal>-->
+<!--            </goals>-->
+<!--            <phase>process-sources</phase>-->
+<!--          </execution>-->
+<!--        </executions>-->
+<!--      </plugin>-->
 
       <!-- This plugin generates coverage reports in `target/site/jacoco/index.html` when you execute `mvn test` -->
       <plugin>
@@ -124,6 +138,10 @@
         <configuration>
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
+          <enablePreview>true</enablePreview>
+          <compilerArgs>
+            <arg>--enable-preview</arg>
+          </compilerArgs>
         </configuration>
       </plugin>
 
@@ -132,33 +150,19 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.2.0</version>
-        <configuration> <!-- `exec:java` configration -->
-          <mainClass>${mainClass}</mainClass> <!-- Update with your main class in the profiles-->
-          <!--          <arguments>-->
-          <!--            <argument>argument1</argument>-->
-          <!--          </arguments>-->
-          <systemProperties> <!-- `exec:java` uses the same JVM as Maven, therefore not all systemProperties will work fine. This system properties work because are application specific. But properties about JVM memory management would not work since the JVM is already started -->
+        <configuration>
+          <mainClass>${mainClass}</mainClass>
+          <systemProperties>
             <systemProperty>
               <key>env</key>
               <value>${env}</value>
             </systemProperty>
           </systemProperties>
         </configuration>
-        <!-- If you prefer to use `exec:exec` (Different JVM) for executing the application, then uncomment the configuration below and comment/delete the configuration above -->
-<!--        <configuration>-->
-<!--          <arguments>-->
-<!--            <argument>-Denv=${env}</argument>-->
-<!--            <argument>-Djava.library.path=target/lib</argument>-->
-<!--            <argument>-classpath</argument>-->
-<!--            <classpath />-->
-<!--            <argument>${mainClass}</argument>-->
-<!--          </arguments>-->
-<!--          <executable>java</executable>-->
-<!--        </configuration>-->
       </plugin>
 
       <!-- Generates an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
-      <!--You can execute the application using vanilla Java: java -jar ./target/java-8-archetype-project-x.x-SNAPSHOT.jar      -->
+      <!--You can execute the application using vanilla Java: java -jar ./target/java-2-skeleton-x.x-SNAPSHOT.jar      -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-assembly-plugin</artifactId>
@@ -185,7 +189,7 @@
       </plugin>
 
       <!--The shade plugin allows you to create an executable "fat" or "uber" JAR that contains all your dependencies bundled inside the jar file-->
-      <!--You can execute the application using vanilla Java: java -jar ./target/java-8-archetype-project-x.x-SNAPSHOT.jar      -->
+      <!--You can execute the application using vanilla Java: java -jar ./target/java-21-skeleton-x.x-SNAPSHOT.jar      -->
 <!--      <plugin>-->
 <!--        <groupId>org.apache.maven.plugins</groupId>-->
 <!--        <artifactId>maven-shade-plugin</artifactId>-->
@@ -225,18 +229,25 @@
       </plugin>
 
       <!-- Remove this plugin to stop generating the javadoc jar file -->
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-javadoc-plugin</artifactId>
-        <version>${javadoc.plugin.version}</version>
-        <executions>
-          <execution>
-            <goals>
-              <goal>jar</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
+<!--      <plugin>-->
+<!--        <groupId>org.apache.maven.plugins</groupId>-->
+<!--        <artifactId>maven-javadoc-plugin</artifactId>-->
+<!--        <version>${javadoc.plugin.version}</version>-->
+<!--        <executions>-->
+<!--          <execution>-->
+<!--            <goals>-->
+<!--              <goal>jar</goal>-->
+<!--            </goals>-->
+<!--            <configuration>-->
+<!--              <release>21</release>-->
+<!--&lt;!&ndash;                <additionalOptions>&ndash;&gt;-->
+<!--&lt;!&ndash;                    &#45;&#45;enable-preview&ndash;&gt;-->
+<!--&lt;!&ndash;                    &#45;&#45;add-modules ch.qos.logback.classic,ch.qos.logback.core&ndash;&gt;-->
+<!--&lt;!&ndash;                </additionalOptions>&ndash;&gt;-->
+<!--            </configuration>-->
+<!--          </execution>-->
+<!--        </executions>-->
+<!--      </plugin>-->
 
       <!-- Maven Site Plugin -->
       <plugin>
@@ -248,6 +259,12 @@
           <!-- Do NOT add the report plugins here, add them in the reporting section -->
 <!--          </reportPlugins>-->
         </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
       </plugin>
 
     </plugins>
@@ -324,21 +341,21 @@
       </activation>
       <properties>
         <env>local</env> <!-- This property is used for loading the right properties file -->
-        <mainClass>com.franciscoguemes.AppSwing</mainClass>
+        <mainClass>com.franciscoguemes.skeleton.AppSwing</mainClass>
       </properties>
     </profile>
     <profile>
       <id>staging</id>
       <properties>
         <env>staging</env>
-        <mainClass>com.franciscoguemes.App</mainClass>
+        <mainClass>com.franciscoguemes.skeleton.App</mainClass>
       </properties>
     </profile>
     <profile>
       <id>production</id>
       <properties>
         <env>production</env>
-        <mainClass>com.franciscoguemes.App</mainClass>
+        <mainClass>com.franciscoguemes.skeleton.App</mainClass>
       </properties>
     </profile>
   </profiles>
