@@ -23,10 +23,17 @@
 
   <dependencies>
 
+<!--    <dependency>-->
+<!--      <groupId>org.slf4j</groupId>-->
+<!--      <artifactId>slf4j-api</artifactId>-->
+<!--      <version>2.0.16</version>-->
+<!--    </dependency>-->
+
     <dependency>
       <groupId>ch.qos.logback</groupId>
       <artifactId>logback-classic</artifactId>
       <version>${logback.version}</version>
+<!--      <scope>runtime</scope>-->
     </dependency>
 
     <dependency>
@@ -55,6 +62,18 @@
         <version>6.0.0</version> <!-- Check for the latest version -->
         <scope>provided</scope>
     </dependency>
+
+<!--    <dependency>-->
+<!--      <groupId>com.querydsl</groupId>-->
+<!--      <artifactId>querydsl-jpa</artifactId>-->
+<!--      <version>${querydsl.version}</version>-->
+<!--    </dependency>-->
+
+<!--    <dependency>-->
+<!--      <groupId>javax.persistence</groupId>-->
+<!--      <artifactId>javax.persistence-api</artifactId>-->
+<!--      <version>${javax.persistence.version}</version>-->
+<!--    </dependency>-->
 
   </dependencies>
 
@@ -139,9 +158,17 @@
           <source>${maven.compiler.source}</source>
           <target>${maven.compiler.target}</target>
           <enablePreview>true</enablePreview>
-          <compilerArgs>
-            <arg>--enable-preview</arg>
-          </compilerArgs>
+<!--          <compilerArgs>-->
+<!--            <arg>&#45;&#45;enable-preview</arg>-->
+<!--          </compilerArgs>-->
+<!--          <compilerArgs>-->
+<!--            <arg>&#45;&#45;add-modules</arg>-->
+<!--            <arg>java.desktop</arg>-->
+<!--          </compilerArgs>-->
+<!--          <compilerArgs>-->
+<!--            <arg>&#45;&#45;release</arg>-->
+<!--            <arg>21</arg>-->
+<!--          </compilerArgs>-->
         </configuration>
       </plugin>
 
@@ -180,6 +207,9 @@
             <manifest>
               <mainClass>${mainClass}</mainClass> <!-- Update with your main class in the profiles-->
             </manifest>
+            <manifestEntries>
+              <Javadoc>${project.build.directory}/javadoc.jar</Javadoc> <!-- Include the Javadoc JAR -->
+            </manifestEntries>
           </archive>
           <descriptorRefs>
             <descriptorRef>jar-with-dependencies</descriptorRef>
@@ -232,21 +262,35 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
-        <version>3.3.1</version>
+        <version>${javadoc.plugin.version}</version>
         <executions>
           <execution>
             <goals>
-              <goal>jar</goal>
+              <goal>jar</goal> <!-- This will create a JAR file containing the Javadoc -->
             </goals>
           </execution>
         </executions>
         <configuration>
-          <source>21</source>
+          <source>${maven.compiler.source}</source>
           <failOnError>true</failOnError>
-          <additionalOptions>
-            <additionalOption>--enable-preview</additionalOption>
-          </additionalOptions>
+                    <additionalOptions>
+<!--                      <additionalOptions>&#45;&#45;show-module-contents all &#45;&#45;show-packages all &#45;&#45;show-types private &#45;&#45;show-members private</additionalOptions>-->
+                      <additionalOption>--enable-preview</additionalOption>
+<!--                      <additionalOption>&#45;&#45;module-path</additionalOption>-->
+<!--                      <additionalOption>${project.build.directory}/classes</additionalOption>-->
+<!--                      <additionalOption>&#45;&#45;add-modules</additionalOption>-->
+<!--                      <additionalOption>java.desktop</additionalOption>-->
+                    </additionalOptions>
         </configuration>
+<!--        <configuration>-->
+<!--          <source>${maven.compiler.source}</source>-->
+<!--          <failOnError>true</failOnError>-->
+<!--          <additionalOptions>-->
+<!--            <additionalOption>&#45;&#45;enable-preview</additionalOption>-->
+<!--            <additionalOption>&#45;&#45;module-path</additionalOption>-->
+<!--            <additionalOption>${project.build.directory}/classes</additionalOption>-->
+<!--          </additionalOptions>-->
+<!--        </configuration>-->
       </plugin>
 
       <!-- Maven Site Plugin -->
@@ -255,9 +299,10 @@
         <artifactId>maven-site-plugin</artifactId>
         <version>3.12.1</version> <!-- Ensure you're using the latest version -->
         <configuration>
-<!--          <reportPlugins>-->
+          <outputDirectory>${project.build.directory}/site</outputDirectory>
+          <!--          <reportPlugins>-->
           <!-- Do NOT add the report plugins here, add them in the reporting section -->
-<!--          </reportPlugins>-->
+          <!--          </reportPlugins>-->
         </configuration>
       </plugin>
 
@@ -286,6 +331,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
         <version>${javadoc.plugin.version}</version>
+<!--        <configuration>-->
+<!--          <source>${maven.compiler.source}</source>-->
+<!--          <failOnError>true</failOnError>-->
+<!--        </configuration>-->
       </plugin>
 
       <!-- Surefire (test reports) -->
